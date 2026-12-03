@@ -1,0 +1,792 @@
+// Builder screen: WordPress admin look, calm cards, admin color scheme accent.
+
+$border: #e0e0e0;
+$muted: #646970;
+$accent: var(--wp-admin-theme-color, #3858e9);
+
+.qpo-root {
+	max-width: 1280px;
+	margin-top: 16px;
+}
+
+.qpo-loading {
+	color: $muted;
+}
+
+.qpo-app {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	color: #1e1e1e;
+
+	h3 {
+		margin: 0 0 12px;
+		font-size: 15px;
+	}
+
+	.components-notice {
+		margin: 0;
+	}
+}
+
+.qpo-muted {
+	color: $muted;
+}
+
+.qpo-card {
+	padding: 20px 24px;
+	background: #fff;
+	border: 1px solid $border;
+	border-radius: 8px;
+}
+
+// Header.
+.qpo-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.qpo-header__brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.qpo-logo {
+	flex: none;
+	border-radius: 10px;
+}
+
+.qpo-header__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.qpo-header__subtitle {
+	margin: 2px 0 0;
+	color: $muted;
+}
+
+.qpo-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: linear-gradient(135deg, #8b5cf6, #db2777);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.qpo-badge--small {
+	margin-left: 6px;
+	padding: 1px 6px;
+	font-size: 10px;
+	vertical-align: middle;
+}
+
+.qpo-segmented {
+	display: inline-flex;
+	padding: 3px;
+	background: #f0f0f1;
+	border-radius: 8px;
+}
+
+.qpo-segmented__item {
+	padding: 6px 14px;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: #1e1e1e;
+	font-size: 13px;
+	cursor: pointer;
+
+	&.is-active {
+		background: #fff;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+		font-weight: 600;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+	}
+}
+
+// Group list.
+.qpo-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+
+	p {
+		margin: 0;
+	}
+}
+
+.qpo-table {
+	width: 100%;
+	border-collapse: collapse;
+
+	th,
+	td {
+		padding: 10px 8px;
+		border-bottom: 1px solid #f0f0f1;
+		text-align: left;
+		vertical-align: middle;
+	}
+
+	th {
+		color: $muted;
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	tbody tr:hover {
+		background: #f9f9f9;
+	}
+}
+
+.qpo-title.components-button {
+	height: auto;
+	padding: 0;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.qpo-col-num {
+	white-space: nowrap;
+}
+
+.qpo-col-actions {
+	text-align: right;
+	white-space: nowrap;
+}
+
+// Empty state and templates.
+.qpo-empty {
+	text-align: center;
+
+	p {
+		max-width: 560px;
+		margin: 0 auto 20px;
+	}
+}
+
+.qpo-templates {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+	margin: 0 0 20px;
+	text-align: left;
+}
+
+.qpo-template {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 16px;
+	border: 1px solid $border;
+	border-radius: 8px;
+	background: #fff;
+	cursor: pointer;
+	text-align: left;
+	transition: border-color 0.15s, box-shadow 0.15s;
+
+	span {
+		color: $muted;
+	}
+
+	&:hover,
+	&:focus-visible {
+		border-color: $accent;
+		box-shadow: 0 0 0 1px $accent;
+		outline: none;
+	}
+}
+
+// Editor.
+.qpo-editbar {
+	position: sticky;
+	top: 32px;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	background: #fff;
+	border: 1px solid $border;
+	border-radius: 8px;
+}
+
+.qpo-editbar__title {
+	flex: 1;
+	min-width: 120px;
+	padding: 6px 8px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	font-size: 18px;
+	font-weight: 600;
+
+	&:hover {
+		border-color: $border;
+	}
+
+	&:focus {
+		border-color: $accent;
+		box-shadow: 0 0 0 1px $accent;
+		outline: none;
+	}
+}
+
+.qpo-editbar__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	white-space: nowrap;
+}
+
+.qpo-editor {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 360px;
+	gap: 16px;
+	align-items: start;
+}
+
+.qpo-side {
+	position: sticky;
+	top: 100px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.qpo-fieldlist {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.qpo-fielditem {
+	margin: 0 0 8px;
+	border: 1px solid $border;
+	border-radius: 6px;
+	background: #fff;
+
+	&.is-open {
+		border-color: $accent;
+		box-shadow: 0 0 0 1px $accent;
+	}
+
+	&.is-dragging {
+		opacity: 0.5;
+	}
+}
+
+.qpo-fielditem__head {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 4px 6px;
+}
+
+.qpo-drag {
+	display: inline-flex;
+	padding: 4px;
+	color: $muted;
+	cursor: grab;
+}
+
+.qpo-fielditem__summary {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	padding: 6px;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	text-align: left;
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		border-radius: 4px;
+	}
+}
+
+.qpo-fielditem__label {
+	font-weight: 600;
+}
+
+.qpo-fielditem__price {
+	margin-left: auto;
+	color: $muted;
+	font-size: 12px;
+}
+
+.qpo-req {
+	margin-left: 2px;
+	color: #d63638;
+}
+
+.qpo-tag {
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #3c434a;
+	font-size: 11px;
+}
+
+.qpo-tag--logic {
+	background: #f3e8ff;
+	color: #6b21a8;
+}
+
+.qpo-fieldsettings {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 14px 16px 18px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.qpo-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+	align-items: end;
+}
+
+.qpo-subhead {
+	margin: 6px 0 -4px;
+	color: $muted;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.qpo-options-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.qpo-options-editor__head,
+.qpo-option-row {
+	display: grid;
+	grid-template-columns: auto minmax(120px, 1fr) 170px auto;
+	gap: 8px;
+	align-items: center;
+}
+
+.qpo-options-editor__head {
+	padding-left: 4px;
+	color: $muted;
+	font-size: 12px;
+
+	span:first-child {
+		grid-column: 1 / 3;
+	}
+}
+
+.qpo-price-input {
+	display: grid;
+	grid-template-columns: 1fr 64px;
+	gap: 4px;
+}
+
+.qpo-option-row__actions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+
+	.components-checkbox-control {
+		margin-right: 6px;
+	}
+}
+
+.qpo-conditions {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.qpo-inline,
+.qpo-rule {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+
+	.components-base-control {
+		flex: 1;
+		min-width: 120px;
+	}
+}
+
+.qpo-advanced summary {
+	color: $muted;
+	cursor: pointer;
+}
+
+.qpo-advanced .qpo-grid {
+	margin-top: 10px;
+}
+
+.qpo-add__popover .components-popover__content {
+	padding: 8px;
+	width: 320px;
+}
+
+.qpo-types {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4px;
+}
+
+.qpo-type {
+	padding: 10px;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: #f6f7f7;
+	cursor: pointer;
+	text-align: left;
+
+	&:hover,
+	&:focus-visible {
+		border-color: $accent;
+		outline: none;
+	}
+}
+
+.qpo-rules .components-form-token-field {
+	margin-top: 12px;
+}
+
+// Preview.
+.qpo-preview__body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 14px;
+	border: 1px dashed $border;
+	border-radius: 6px;
+
+	h4,
+	p {
+		margin: 0;
+	}
+
+	input[type="text"],
+	input[type="number"],
+	input[type="date"],
+	select,
+	textarea {
+		width: 100%;
+	}
+}
+
+.qpo-preview__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 4px;
+	}
+}
+
+.qpo-preview__label,
+.qpo-preview__field legend {
+	font-weight: 600;
+}
+
+.qpo-preview__choice {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.qpo-dot {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.qpo-preview__total {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 12px;
+	color: $muted;
+
+	strong {
+		color: #1e1e1e;
+	}
+}
+
+// Settings, Pro, review, footer, toasts.
+.qpo-settings {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	max-width: 720px;
+
+	h3 {
+		margin-top: 8px;
+	}
+}
+
+.qpo-pro,
+.qpo-review {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+
+	p {
+		margin: 0;
+	}
+}
+
+.qpo-pro {
+	background: linear-gradient(135deg, #faf5ff, #fdf2f8);
+	border-color: #e9d5ff;
+}
+
+.qpo-pro__list {
+	margin: 8px 0 12px 18px;
+	list-style: disc;
+
+	li {
+		margin: 4px 0;
+	}
+}
+
+.qpo-review__actions {
+	display: flex;
+	gap: 8px;
+}
+
+.qpo-confirm__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.qpo-footer {
+	margin: 0;
+	color: $muted;
+	font-size: 12px;
+}
+
+.qpo-toasts {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.qpo-toast--error {
+	background: #cc1818;
+}
+
+@media (max-width: 1100px) {
+
+	.qpo-editor {
+		grid-template-columns: 1fr;
+	}
+
+	.qpo-side {
+		position: static;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.qpo-editbar {
+		top: 46px;
+		flex-wrap: wrap;
+	}
+
+	.qpo-options-editor__head {
+		display: none;
+	}
+
+	.qpo-option-row {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Pro: formulas, swatches, images, report. */
+.qpo-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.qpo-formula__label {
+	margin: 12px 0 6px;
+	color: #50575e;
+}
+
+.qpo-formula__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.qpo-formula__check {
+	margin: 10px 0 0;
+	padding: 8px 12px;
+	border-left: 4px solid #00a32a;
+	background: #f0f6f0;
+
+	&.is-error {
+		border-left-color: #d63638;
+		background: #fcf0f1;
+	}
+}
+
+.qpo-color {
+	width: 40px;
+	height: 40px;
+	padding: 2px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.components-button.qpo-image-pick {
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	overflow: hidden;
+	border: 1px dashed #8c8f94;
+	border-radius: 4px;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.qpo-report__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.qpo-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+	margin: 16px 0;
+}
+
+.qpo-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.qpo-stat__value {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.qpo-stat__label {
+	color: #50575e;
+}
+
+.qpo-table .num {
+	text-align: right;
+}
+
+/* Import from other plugins. */
+.qpo-import__list {
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 10px 0;
+		border-top: 1px solid #f0f0f1;
+	}
+}
+
+.qpo-import__notes {
+	margin: 12px 0 0 1.5em;
+	color: #50575e;
+	list-style: disc;
+}
+
+/* Pro: product of an add-on choice. */
+.qpo-product-pick {
+	position: relative;
+	min-width: 160px;
+
+	input {
+		width: 100%;
+		min-height: 40px;
+	}
+}
+
+.qpo-product-pick__list {
+	position: absolute;
+	z-index: 10;
+	right: 0;
+	left: 0;
+	max-height: 220px;
+	margin: 2px 0 0;
+	padding: 4px 0;
+	overflow-y: auto;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	list-style: none;
+
+	.components-button {
+		width: 100%;
+		height: auto;
+		padding: 6px 12px;
+		text-align: left;
+		white-space: normal;
+	}
+}
